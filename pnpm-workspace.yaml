@@ -6,3 +6,7 @@ allowBuilds:
   vue-demi: true
 
 shamefullyHoist: true
+
+overrides:
+  # Newer Kit pulls unctx 3, whose transform peers conflict with meta 0.18's tools.
+  'nuxt-component-meta@0.18.0>@nuxt/kit': 4.4.8

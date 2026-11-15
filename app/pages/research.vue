@@ -35,9 +35,14 @@ useSeoMeta({
     <UPageHero
       :title="page.title"
       :description="page.description"
-    />
-    <UContainer v-if="page.alert">
-      <UAlert :title="page.alert.title" :description="page.alert.description" />
+    >
+      <template #top>
+        <HeroBackground />
+      </template>
+    </UPageHero>
+    
+    <UContainer>
+      <ContentRenderer :value="page" />
     </UContainer>
   </div>
 </template>

@@ -43,7 +43,7 @@ export const collections = {
     type: 'page',
     source: {
       include: 'es/**',
-      prefix: '',
+      prefix: '/',
     },
     schema: createLocalizedPageSchema()
 
@@ -52,7 +52,7 @@ export const collections = {
     type: 'page',
     source: {
       include: 'en/**',
-      prefix: '',
+      prefix: '/',
     },
     schema: createLocalizedPageSchema()
   }),
@@ -60,13 +60,9 @@ export const collections = {
     type: 'page',
     source: {
       include: 'pt/**',
-      prefix: '',
+      prefix: '/',
     },
     schema: createLocalizedPageSchema()
-  }),
-  docs: defineCollection({
-    source: '1.docs/**/*',
-    type: 'page'
   }),
   index: defineCollection({
     source: '0.index.yml',
@@ -106,45 +102,8 @@ export const collections = {
       })
     })
   }),
-  pricing: defineCollection({
-    source: '2.pricing.yml',
-    type: 'page',
-    schema: z.object({
-      plans: z.array(
-        z.object({
-          title: z.string().nonempty(),
-          description: z.string().nonempty(),
-          price: z.object({
-            month: z.string().nonempty(),
-            year: z.string().nonempty()
-          }),
-          billing_period: z.string().nonempty(),
-          billing_cycle: z.string().nonempty(),
-          button: createLinkSchema(),
-          features: z.array(z.string().nonempty()),
-          highlight: z.boolean().optional()
-        })
-      ),
-      logos: z.object({
-        title: z.string().nonempty(),
-        icons: z.array(z.string())
-      }),
-      faq: createBaseSchema().extend({
-        items: z.array(
-          z.object({
-            label: z.string().nonempty(),
-            content: z.string().nonempty()
-          })
-        )
-      })
-    })
-  }),
-  blog: defineCollection({
-    source: '3.blog.yml',
-    type: 'page'
-  }),
   research: defineCollection({
-    source: '1.research.yml',
+    source: '1.research.md',
     type: 'page',
     schema: createLocalizedPageSchema()
   }),
@@ -172,16 +131,8 @@ export const collections = {
     source: '7.news.yml',
     type: 'page'
   }),
-  about: defineCollection({
-    source: '8.about.yml',
-    type: 'page'
-  }),
-  contact: defineCollection({
-    source: '9.contact.yml',
-    type: 'page'
-  }),
-  posts: defineCollection({
-    source: 'blog/**/*',
+  articles: defineCollection({
+    source: '7.news/**/*',
     type: 'page',
     schema: z.object({
       image: z.object({ src: z.string().nonempty().editor({ input: 'media' }) }),
@@ -196,18 +147,32 @@ export const collections = {
       badge: z.object({ label: z.string().nonempty() })
     })
   }),
-  changelog: defineCollection({
-    source: 'changelog.yml',
+  blog: defineCollection({
+    source: '8.blog.yml',
     type: 'page'
   }),
-  versions: defineCollection({
-    source: '4.changelog/**/*',
+  posts: defineCollection({
+    source: '8.blog/**/*',
     type: 'page',
     schema: z.object({
-      title: z.string().nonempty(),
-      description: z.string(),
+      image: z.object({ src: z.string().nonempty().editor({ input: 'media' }) }),
+      authors: z.array(
+        z.object({
+          name: z.string().nonempty(),
+          to: z.string().nonempty(),
+          avatar: z.object({ src: z.string().nonempty().editor({ input: 'media' }) })
+        })
+      ),
       date: z.date(),
-      image: z.string()
+      badge: z.object({ label: z.string().nonempty() })
     })
+  }),
+  about: defineCollection({
+    source: '9.about.yml',
+    type: 'page'
+  }),
+  contact: defineCollection({
+    source: '10.contact.yml',
+    type: 'page'
   })
 }

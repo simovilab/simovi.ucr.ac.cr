@@ -53,6 +53,9 @@ export default defineNuxtConfig({
   },
 
   nitro: {
+    externals: {
+      inline: ['unhead']
+    },
     prerender: {
       routes: [
         '/'

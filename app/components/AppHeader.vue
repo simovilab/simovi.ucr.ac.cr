@@ -27,6 +27,9 @@ const items = computed(() => [{
   label: $t('news'),
   to: localePath('news')
 }, {
+  label: $t('blog'),
+  to: localePath('blog')
+}, {
   label: $t('about'),
   to: localePath('about')
 }, {
