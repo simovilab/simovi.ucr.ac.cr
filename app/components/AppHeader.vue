@@ -7,6 +7,17 @@ const localePath = useLocalePath()
 
 const toItem = (name: string): NavigationMenuItem => ({ label: t(name), to: localePath(name) })
 
+// ULocaleSelect derives the flag from the code's region suffix (es-CR → Costa Rica, pt-BR → Brazil).
+const selectLocales = [
+  { ...uiLocales.es, code: 'es-CR' },
+  { ...uiLocales.en, code: 'en-US' },
+  { ...uiLocales.pt, code: 'pt-BR' }
+]
+const selectedLocale = computed({
+  get: () => selectLocales.find(l => l.code.startsWith(`${locale.value}-`))?.code ?? 'es-CR',
+  set: code => code && setLocale(code.split('-')[0] as 'es' | 'en' | 'pt')
+})
+
 const items = computed(() => ['research', 'development', 'services', 'teaching', 'team', 'news'].map(toItem))
 const mobileItems = computed(() => ['research', 'development', 'services', 'teaching', 'team', 'partners', 'news', 'blog', 'about', 'contact'].map(toItem))
 </script>
@@ -24,12 +35,11 @@ const mobileItems = computed(() => ['research', 'development', 'services', 'teac
 
     <template #right>
       <ULocaleSelect
-        :model-value="locale"
-        :locales="[uiLocales.es, uiLocales.en, uiLocales.pt]"
+        v-model="selectedLocale"
+        :locales="selectLocales"
         size="sm"
         variant="ghost"
         class="w-32"
-        @update:model-value="setLocale($event as 'es' | 'en' | 'pt')"
       />
 
       <UColorModeButton />
