@@ -64,6 +64,10 @@ export function useLocalizedPost(kind: PostKind) {
   )
 
   useSeo(post.data)
+  useSeoMeta({
+    ogImage: () => post.data.value?.image?.src,
+    twitterImage: () => post.data.value?.image?.src
+  })
 
   return { post, surround }
 }
