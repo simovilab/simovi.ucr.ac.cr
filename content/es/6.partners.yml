@@ -1,4 +1,64 @@
 title: Alianzas
-description: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam a ultricies nisl, quis iaculis nibh. Proin elementum felis eget risus convallis rhoncus. Duis finibus consectetur neque, et scelerisque quam molestie ut. Duis pellentesque lobortis urna, at mattis mi hendrerit sed. Etiam sed neque interdum, iaculis tortor eget, ultricies mi. Interdum et malesuada fames ac ante ipsum primis in faucibus. Nulla facilisi. Integer et diam ligula.
-navigation:
-  icon: i-lucide-newspaper
+description: Trabajamos junto con instituciones públicas, académicas e internacionales para mejorar la movilidad y el transporte público.
+sections:
+  - id: collaborations
+    title: Colaboraciones
+    description: Ejemplos de trabajo realizado con otras entidades.
+    cards:
+      - title: LanammeUCR
+        description: Laboratorio Nacional de Materiales y Modelos Estructurales de la Universidad de Costa Rica.
+        icon: i-lucide-flask-conical
+        to: https://www.lanamme.ucr.ac.cr
+        target: _blank
+        badges: [Universidad de Costa Rica]
+      - title: ProDUS
+        description: Programa de Investigación en Desarrollo Urbano Sostenible de la Universidad de Costa Rica.
+        icon: i-lucide-building-2
+        to: https://www.produs.ucr.ac.cr
+        target: _blank
+        badges: [Universidad de Costa Rica]
+      - title: GIZ
+        description: Cooperación alemana para el desarrollo (Deutsche Gesellschaft für Internationale Zusammenarbeit).
+        icon: i-lucide-globe
+        to: https://www.giz.de
+        target: _blank
+        badges: [Cooperación internacional]
+      - title: MOPT
+        description: Ministerio de Obras Públicas y Transportes.
+        icon: i-lucide-landmark
+        to: https://www.mopt.go.cr
+        target: _blank
+        badges: [Sector público]
+      - title: CTP
+        description: Consejo de Transporte Público.
+        icon: i-lucide-bus
+        to: https://www.ctp.go.cr
+        target: _blank
+        badges: [Sector público]
+      - title: ARESEP
+        description: Autoridad Reguladora de los Servicios Públicos.
+        icon: i-lucide-scale
+        to: https://aresep.go.cr
+        target: _blank
+        badges: [Sector público]
+      - title: INCOFER
+        description: Instituto Costarricense de Ferrocarriles.
+        icon: i-lucide-train-front
+        to: https://www.incofer.go.cr
+        target: _blank
+        badges: [Sector público]
+      - title: BCCR
+        description: Banco Central de Costa Rica.
+        icon: i-lucide-banknote
+        to: https://www.bccr.fi.cr
+        target: _blank
+        badges: [Sector público]
+  - id: memberships
+    title: Membresías
+    cards:
+      - title: MobilityData
+        description: SIMOVI es miembro académico de MobilityData, organización que mantiene los estándares GTFS y GBFS.
+        icon: i-lucide-network
+        to: https://mobilitydata.org
+        target: _blank
+        badges: [Miembro académico]

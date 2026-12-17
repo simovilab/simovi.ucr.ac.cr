@@ -1,178 +1,107 @@
 import { defineCollection, z } from '@nuxt/content'
 
+const locales = ['es', 'en', 'pt'] as const
+
 const variantEnum = z.enum(['solid', 'outline', 'subtle', 'soft', 'ghost', 'link'])
 const colorEnum = z.enum(['primary', 'secondary', 'neutral', 'error', 'warning', 'success', 'info'])
 const sizeEnum = z.enum(['xs', 'sm', 'md', 'lg', 'xl'])
-const orientationEnum = z.enum(['vertical', 'horizontal'])
 
-const createBaseSchema = () => z.object({
-  title: z.string().nonempty(),
-  description: z.string().nonempty()
+const imageSchema = z.object({
+  src: z.string().nonempty().editor({ input: 'media' }),
+  alt: z.string().optional()
 })
 
-const createLocalizedPageSchema = () => z.object({
-  title: z.string().nonempty(),
-  description: z.string().nonempty(),
-  alert: createBaseSchema().optional()
-})
-
-const createFeatureItemSchema = () => createBaseSchema().extend({
-  icon: z.string().nonempty().editor({ input: 'icon' })
-})
-
-const createLinkSchema = () => z.object({
+// `page` is a route name resolved with localePath (e.g. `research`); `to` is a literal URL
+const linkSchema = z.object({
   label: z.string().nonempty(),
-  to: z.string().nonempty(),
+  page: z.string().optional(),
+  to: z.string().optional(),
   icon: z.string().optional().editor({ input: 'icon' }),
+  trailingIcon: z.string().optional().editor({ input: 'icon' }),
   size: sizeEnum.optional(),
-  trailing: z.boolean().optional(),
   target: z.string().optional(),
   color: colorEnum.optional(),
   variant: variantEnum.optional()
 })
 
-const createImageSchema = () => z.object({
-  src: z.string().nonempty().editor({ input: 'media' }),
-  alt: z.string().optional(),
-  loading: z.enum(['lazy', 'eager']).optional(),
-  srcset: z.string().optional()
+const featureSchema = z.object({
+  title: z.string().nonempty(),
+  description: z.string().optional(),
+  icon: z.string().optional().editor({ input: 'icon' })
 })
 
-export const collections = {
-  content_es: defineCollection({
-    type: 'page',
-    source: {
-      include: 'es/**',
-      prefix: '/',
-    },
-    schema: createLocalizedPageSchema()
+const cardSchema = z.object({
+  title: z.string().nonempty(),
+  description: z.string().optional(),
+  icon: z.string().optional().editor({ input: 'icon' }),
+  page: z.string().optional(),
+  to: z.string().optional(),
+  target: z.string().optional(),
+  badges: z.array(z.string()).optional()
+})
 
-  }),
-  content_en: defineCollection({
-    type: 'page',
-    source: {
-      include: 'en/**',
-      prefix: '/',
-    },
-    schema: createLocalizedPageSchema()
-  }),
-  content_pt: defineCollection({
-    type: 'page',
-    source: {
-      include: 'pt/**',
-      prefix: '/',
-    },
-    schema: createLocalizedPageSchema()
-  }),
-  index: defineCollection({
-    source: '0.index.yml',
-    type: 'page',
-    schema: z.object({
-      hero: z.object(({
-        links: z.array(createLinkSchema())
-      })),
-      sections: z.array(
-        createBaseSchema().extend({
-          id: z.string().nonempty(),
-          orientation: orientationEnum.optional(),
-          reverse: z.boolean().optional(),
-          features: z.array(createFeatureItemSchema())
-        })
-      ),
-      features: createBaseSchema().extend({
-        items: z.array(createFeatureItemSchema())
-      }),
-      testimonials: createBaseSchema().extend({
-        headline: z.string().optional(),
-        items: z.array(
-          z.object({
-            quote: z.string().nonempty(),
-            user: z.object({
-              name: z.string().nonempty(),
-              description: z.string().nonempty(),
-              to: z.string().nonempty(),
-              target: z.string().nonempty(),
-              avatar: createImageSchema()
-            })
-          })
-        )
-      }),
-      cta: createBaseSchema().extend({
-        links: z.array(createLinkSchema())
-      })
+const memberSchema = z.object({
+  name: z.string().nonempty(),
+  role: z.string().nonempty(),
+  description: z.string().optional(),
+  avatar: imageSchema.optional(),
+  links: z.array(linkSchema).optional()
+})
+
+const sectionSchema = z.object({
+  id: z.string().optional(),
+  headline: z.string().optional(),
+  title: z.string().nonempty(),
+  description: z.string().optional(),
+  features: z.array(featureSchema).optional(),
+  cards: z.array(cardSchema).optional(),
+  members: z.array(memberSchema).optional(),
+  links: z.array(linkSchema).optional()
+})
+
+const pageSchema = z.object({
+  hero: z.object({
+    headline: z.string().optional(),
+    links: z.array(linkSchema).optional()
+  }).optional(),
+  sections: z.array(sectionSchema).optional(),
+  latest: z.object({
+    title: z.string().nonempty(),
+    description: z.string().optional(),
+    links: z.array(linkSchema).optional()
+  }).optional(),
+  cta: z.object({
+    title: z.string().nonempty(),
+    description: z.string().optional(),
+    links: z.array(linkSchema).optional()
+  }).optional()
+})
+
+const postSchema = z.object({
+  image: imageSchema.optional(),
+  authors: z.array(z.object({
+    name: z.string().nonempty(),
+    to: z.string().optional(),
+    avatar: imageSchema.optional()
+  })).optional(),
+  date: z.date(),
+  badge: z.object({ label: z.string().nonempty() }).optional()
+})
+
+function localized(name: string, include: string, prefix: string, schema: z.ZodObject) {
+  return Object.fromEntries(locales.map(locale => [
+    `${name}_${locale}`,
+    defineCollection({
+      type: 'page',
+      source: { include: `${locale}/${include}`, prefix },
+      schema
     })
-  }),
-  research: defineCollection({
-    source: '1.research.md',
-    type: 'page',
-    schema: createLocalizedPageSchema()
-  }),
-  development: defineCollection({
-    source: '2.development.yml',
-    type: 'page'
-  }),
-  services: defineCollection({
-    source: '3.services.yml',
-    type: 'page'
-  }),
-  teaching: defineCollection({
-    source: '4.teaching.yml',
-    type: 'page'
-  }),
-  team: defineCollection({
-    source: '5.team.yml',
-    type: 'page'
-  }),
-  partners: defineCollection({
-    source: '6.partners.yml',
-    type: 'page'
-  }),
-  news: defineCollection({
-    source: '7.news.yml',
-    type: 'page'
-  }),
-  articles: defineCollection({
-    source: '7.news/**/*',
-    type: 'page',
-    schema: z.object({
-      image: z.object({ src: z.string().nonempty().editor({ input: 'media' }) }),
-      authors: z.array(
-        z.object({
-          name: z.string().nonempty(),
-          to: z.string().nonempty(),
-          avatar: z.object({ src: z.string().nonempty().editor({ input: 'media' }) })
-        })
-      ),
-      date: z.date(),
-      badge: z.object({ label: z.string().nonempty() })
-    })
-  }),
-  blog: defineCollection({
-    source: '8.blog.yml',
-    type: 'page'
-  }),
-  posts: defineCollection({
-    source: '8.blog/**/*',
-    type: 'page',
-    schema: z.object({
-      image: z.object({ src: z.string().nonempty().editor({ input: 'media' }) }),
-      authors: z.array(
-        z.object({
-          name: z.string().nonempty(),
-          to: z.string().nonempty(),
-          avatar: z.object({ src: z.string().nonempty().editor({ input: 'media' }) })
-        })
-      ),
-      date: z.date(),
-      badge: z.object({ label: z.string().nonempty() })
-    })
-  }),
-  about: defineCollection({
-    source: '9.about.yml',
-    type: 'page'
-  }),
-  contact: defineCollection({
-    source: '10.contact.yml',
-    type: 'page'
-  })
+  ]))
+}
+
+// Each locale has its own collections: pages_{locale}, news_{locale}, blog_{locale}
+export const collections = {
+  ...localized('pages', '*.{md,yml}', '/', pageSchema),
+  ...localized('news', '7.news/*.md', '/news', postSchema),
+  ...localized('blog', '8.blog/*.md', '/blog', postSchema)
 }

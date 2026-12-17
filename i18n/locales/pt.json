@@ -8,5 +8,16 @@
   "news": "Notícias",
   "blog": "Blog",
   "about": "Sobre",
-  "contact": "Contato"
+  "contact": "Contato",
+  "home": "Início",
+  "noPosts": "Ainda não há publicações.",
+  "footer": {
+    "lab": "Laboratório",
+    "work": "Atuação",
+    "publications": "Publicações",
+    "university": "Universidade da Costa Rica"
+  },
+  "error": {
+    "title": "Página não encontrada"
+  }
 }

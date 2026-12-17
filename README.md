@@ -1,62 +1,39 @@
-# Nuxt SaaS Template
+# simovi.ucr.ac.cr
 
-[![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
+Sitio web del Laboratorio de Sistemas Inteligentes de Movilidad (SIMOVI) de la Universidad de Costa Rica, construido con [Nuxt](https://nuxt.com), [Nuxt Content](https://content.nuxt.com), [Nuxt UI](https://ui.nuxt.com) y [Nuxt i18n](https://i18n.nuxtjs.org).
 
-Fully built SaaS application to launch your next project with a landing page, a pricing page, a documentation and a blog powered by [Nuxt UI](https://ui.nuxt.com) components.
+## Contenido
 
-- [Live demo](https://saas-template.nuxt.dev/)
-- [Documentation](https://ui.nuxt.com/docs/getting-started/installation/nuxt)
+El sitio está disponible en español (predeterminado), inglés y portugués. Cada idioma tiene su propia carpeta con la misma estructura de archivos, por lo que todo cambio de contenido debe hacerse en las tres:
 
-<a href="https://saas-template.nuxt.dev/" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ui.nuxt.com/assets/templates/nuxt/saas-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://ui.nuxt.com/assets/templates/nuxt/saas-light.png">
-    <img alt="Nuxt SaaS Template" src="https://ui.nuxt.com/assets/templates/nuxt/saas-light.png">
-  </picture>
-</a>
-
-## Quick Start
-
-```bash [Terminal]
-npm create nuxt@latest -- -t github:nuxt-ui-templates/saas
+```
+content/{es,en,pt}/
+├── 0.index.yml        # Inicio
+├── 1.research.md      # Investigación
+├── 2.development.yml  # Desarrollo (Databús, Infobús, repositorios)
+├── 3.services.yml     # Servicios
+├── 4.teaching.yml     # Docencia
+├── 5.team.yml         # Equipo
+├── 6.partners.yml     # Alianzas
+├── 7.news.yml         # Página de noticias
+├── 7.news/*.md        # Artículos de noticias
+├── 8.blog.yml         # Página del blog
+├── 8.blog/*.md        # Entradas del blog
+├── 9.about.md         # Acerca
+└── 10.contact.yml     # Contacto
 ```
 
-## Deploy your own
+- Los esquemas están en `content.config.ts` (colecciones `pages_*`, `news_*` y `blog_*` por idioma).
+- Las páginas se componen de `sections` con `features`, `cards`, `members` y `links`. En los enlaces, `page` es el nombre de una ruta del sitio (p. ej. `research`) y se traduce automáticamente; `to` es una URL literal.
+- Las noticias y entradas del blog deben usar el mismo nombre de archivo en los tres idiomas, ya que este define la URL.
+- Las rutas traducidas se configuran en `nuxt.config.ts` (`i18n.pages`) y las etiquetas de navegación en `i18n/locales/*.json`.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-name=saas&repository-url=https%3A%2F%2Fgithub.com%2Fnuxt-ui-templates%2Fsaas&demo-image=https%3A%2F%2Fui.nuxt.com%2Fassets%2Ftemplates%2Fnuxt%2Fsaas-dark.png&demo-url=https%3A%2F%2Fsaas-template.nuxt.dev%2F&demo-title=Nuxt%20SaaS%20Template&demo-description=A%20SaaS%20template%20with%20landing%2C%20pricing%2C%20docs%20and%20blog%20powered%20by%20Nuxt%20Content.)
-
-## Setup
-
-Make sure to install the dependencies:
+## Desarrollo
 
 ```bash
 pnpm install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-pnpm dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
+pnpm dev        # http://localhost:3000
+pnpm lint
+pnpm typecheck
 pnpm build
 ```
-
-Locally preview production build:
-
-```bash
-pnpm preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
-
-## Renovate integration
-
-Install [Renovate GitHub app](https://github.com/apps/renovate/installations/select_target) on your repository and you are good to go.
