@@ -1,4 +1,38 @@
 title: Equipe
-description: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam a ultricies nisl, quis iaculis nibh. Proin elementum felis eget risus convallis rhoncus. Duis finibus consectetur neque, et scelerisque quam molestie ut. Duis pellentesque lobortis urna, at mattis mi hendrerit sed. Etiam sed neque interdum, iaculis tortor eget, ultricies mi. Interdum et malesuada fames ac ante ipsum primis in faucibus. Nulla facilisi. Integer et diam ligula.
-navigation:
-  icon: i-lucide-newspaper
+description: As pessoas que tornam possível o trabalho do SIMOVI.
+sections:
+  - id: coordination
+    title: Coordenação
+    members:
+      - name: Nome Sobrenome
+        role: Coordenação
+        description: Breve descrição do perfil profissional e das áreas de interesse.
+        links:
+          - label: E-mail
+            icon: i-lucide-mail
+            to: mailto:correo@ucr.ac.cr
+          - label: GitHub
+            icon: i-simple-icons-github
+            to: https://github.com/simovilab
+            target: _blank
+  - id: researchers
+    title: Pesquisa e desenvolvimento
+    members:
+      - name: Nome Sobrenome
+        role: Pesquisador
+        description: Breve descrição do perfil profissional e das áreas de interesse.
+      - name: Nome Sobrenome
+        role: Pesquisadora
+        description: Breve descrição do perfil profissional e das áreas de interesse.
+      - name: Nome Sobrenome
+        role: Desenvolvedor
+        description: Breve descrição do perfil profissional e das áreas de interesse.
+  - id: students
+    title: Estudantes assistentes
+    members:
+      - name: Nome Sobrenome
+        role: Assistente de pesquisa
+        description: Breve descrição do perfil e do seu trabalho no laboratório.
+      - name: Nome Sobrenome
+        role: Assistente de desenvolvimento
+        description: Breve descrição do perfil e do seu trabalho no laboratório.

@@ -1,4 +1,116 @@
 title: Desarrollo
-description: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam a ultricies nisl, quis iaculis nibh. Proin elementum felis eget risus convallis rhoncus. Duis finibus consectetur neque, et scelerisque quam molestie ut. Duis pellentesque lobortis urna, at mattis mi hendrerit sed. Etiam sed neque interdum, iaculis tortor eget, ultricies mi. Interdum et malesuada fames ac ante ipsum primis in faucibus. Nulla facilisi. Integer et diam ligula.
-navigation:
-  icon: i-lucide-newspaper
+description: Desarrollamos software de código abierto para producir, gestionar y distribuir información del transporte público.
+hero:
+  links:
+    - label: SIMOVI en GitHub
+      to: https://github.com/simovilab
+      target: _blank
+      icon: i-simple-icons-github
+      size: xl
+sections:
+  - id: open-source
+    title: Código abierto
+    description: Nuestro software se publica con licencias abiertas para que pueda ser usado, estudiado y mejorado por otras personas e instituciones.
+    features:
+      - title: Abierto por defecto
+        description: Los repositorios son públicos y aceptan contribuciones.
+        icon: i-lucide-git-branch
+      - title: Estándares abiertos
+        description: Implementamos especificaciones como GTFS Schedule y GTFS Realtime.
+        icon: i-lucide-file-check
+      - title: Reproducible
+        description: Contenedores, simulación y pruebas para resultados verificables.
+        icon: i-lucide-repeat
+  - id: databus
+    headline: Productor de datos GTFS
+    title: Databús®
+    description: Databús es una marca registrada de la Universidad de Costa Rica. Es la plataforma que produce datos GTFS Schedule y GTFS Realtime a partir de la operación de los servicios de transporte público. Pronto habrá más información.
+    cards:
+      - title: databus
+        description: Servidor en tiempo real que implementa las especificaciones GTFS Schedule y Realtime para la gestión de datos del transporte.
+        icon: i-simple-icons-github
+        to: https://github.com/simovilab/databus
+        target: _blank
+        badges: [Python]
+      - title: databus-app
+        description: Aplicación móvil multiplataforma para que choferes y operadores recolecten telemetría y ubicación GPS en tiempo real.
+        icon: i-simple-icons-github
+        to: https://github.com/simovilab/databus-app
+        target: _blank
+        badges: [TypeScript]
+      - title: databus-sim
+        description: Simulación determinista y reproducible del movimiento de buses basada en GTFS Schedule, para pruebas de extremo a extremo.
+        icon: i-simple-icons-github
+        to: https://github.com/simovilab/databus-sim
+        target: _blank
+        badges: [Python]
+      - title: databus-stop-times
+        description: Servicio de aprendizaje automático para predecir tiempos de llegada de los vehículos.
+        icon: i-simple-icons-github
+        to: https://github.com/simovilab/databus-stop-times
+        target: _blank
+        badges: [Python]
+  - id: infobus
+    headline: Consumidor de datos GTFS
+    title: Infobús®
+    description: Infobús es una marca registrada de la Universidad de Costa Rica. Es la plataforma que consume datos GTFS y distribuye información a las personas usuarias del transporte público por diversos canales. Pronto habrá más información.
+    cards:
+      - title: infobus
+        description: Plataforma de distribución de información para servicios de información al pasajero con GTFS Schedule y GTFS Realtime.
+        icon: i-simple-icons-github
+        to: https://github.com/simovilab/infobus
+        target: _blank
+        badges: [Python]
+      - title: infobus-web
+        description: Aplicación web para un sistema de transporte que usa Infobús.
+        icon: i-simple-icons-github
+        to: https://github.com/simovilab/infobus-web
+        target: _blank
+        badges: [Vue]
+      - title: infobus-screens
+        description: Sistema de señalización digital para mostrar información del transporte en tiempo real.
+        icon: i-simple-icons-github
+        to: https://github.com/simovilab/infobus-screens
+        target: _blank
+        badges: [Python]
+      - title: infobus-data
+        description: Tablero de inteligencia de negocios para analizar patrones de demanda y desempeño del servicio.
+        icon: i-simple-icons-github
+        to: https://github.com/simovilab/infobus-data
+        target: _blank
+        badges: [Python]
+      - title: infobus-py
+        description: Utilidades de Python y de línea de comandos para interactuar con Infobús y datos GTFS.
+        icon: i-simple-icons-github
+        to: https://github.com/simovilab/infobus-py
+        target: _blank
+        badges: [Python]
+  - id: repositories
+    title: Otros repositorios
+    description: Bibliotecas y herramientas que complementan nuestras plataformas.
+    cards:
+      - title: django-app-gtfs
+        description: Aplicación reutilizable de Django con modelos de datos GTFS y utilidades de importación, exportación y validación.
+        icon: i-simple-icons-github
+        to: https://github.com/simovilab/django-app-gtfs
+        target: _blank
+        badges: [Python]
+      - title: gtfs-io
+        description: Modelos y utilidades GTFS para importar y exportar datos.
+        icon: i-simple-icons-github
+        to: https://github.com/simovilab/gtfs-io
+        target: _blank
+        badges: [Python]
+      - title: mobilis
+        description: Herramienta de terminal (CLI/TUI) para visualizar información del transporte público.
+        icon: i-simple-icons-github
+        to: https://github.com/simovilab/mobilis
+        target: _blank
+        badges: [Python]
+    links:
+      - label: Ver todos los repositorios
+        to: https://github.com/orgs/simovilab/repositories
+        target: _blank
+        icon: i-simple-icons-github
+        color: neutral
+        variant: subtle

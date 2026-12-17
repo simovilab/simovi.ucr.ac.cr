@@ -1,4 +1,46 @@
 title: Services
-description: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam a ultricies nisl, quis iaculis nibh. Proin elementum felis eget risus convallis rhoncus. Duis finibus consectetur neque, et scelerisque quam molestie ut. Duis pellentesque lobortis urna, at mattis mi hendrerit sed. Etiam sed neque interdum, iaculis tortor eget, ultricies mi. Interdum et malesuada fames ac ante ipsum primis in faucibus. Nulla facilisi. Integer et diam ligula.
-navigation:
-  icon: i-lucide-newspaper
+description: We offer research and development services in our fields of specialization to public institutions, companies, and organizations.
+sections:
+  - id: services
+    title: Service areas
+    cards:
+      - title: GTFS data
+        description: Creation, validation, maintenance, and publication of GTFS Schedule and GTFS Realtime data.
+        icon: i-lucide-file-json
+      - title: Passenger information systems
+        description: Design and implementation of public transportation information systems.
+        icon: i-lucide-monitor-smartphone
+      - title: Software development
+        description: Development of custom open-source applications and platforms.
+        icon: i-lucide-code
+      - title: Mobility data analysis
+        description: Analytics, visualization, and modeling of demand, supply, and performance data.
+        icon: i-lucide-chart-line
+      - title: Applied research
+        description: Technical studies and research projects on mobility and public transportation.
+        icon: i-lucide-microscope
+      - title: Training
+        description: Workshops and courses on open data, standards, and mobility technologies.
+        icon: i-lucide-presentation
+  - id: process
+    title: How we work
+    features:
+      - title: Assessment
+        description: We understand the needs and context of each project.
+        icon: i-lucide-search
+      - title: Proposal
+        description: Together we define the scope, deliverables, and schedule.
+        icon: i-lucide-clipboard-list
+      - title: Execution
+        description: We research and develop with open and reproducible practices.
+        icon: i-lucide-hammer
+      - title: Transfer
+        description: We document and train to ensure the continuity of the results.
+        icon: i-lucide-share-2
+cta:
+  title: Have a project in mind?
+  description: Let's talk about how we can collaborate.
+  links:
+    - label: Contact
+      page: contact
+      trailingIcon: i-lucide-arrow-right

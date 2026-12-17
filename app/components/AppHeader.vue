@@ -1,49 +1,20 @@
 <script setup lang="ts">
-import * as locales from '@nuxt/ui/locale'
+import type { NavigationMenuItem } from '@nuxt/ui'
+import * as uiLocales from '@nuxt/ui/locale'
 
-const route = useRoute()
-const { locale, setLocale } = useI18n()
+const { t, locale, setLocale } = useI18n()
 const localePath = useLocalePath()
 
-const items = computed(() => [{
-  label: $t('research'),
-  to: localePath('research')
-}, {
-  label: $t('development'),
-  to: localePath('development')
-}, {
-  label: $t('services'),
-  to: localePath('services')
-}, {
-  label: $t('teaching'),
-  to: localePath('teaching')
-}, {
-  label: $t('team'),
-  to: localePath('team')
-}, {
-  label: $t('partners'),
-  to: localePath('partners')
-}, {
-  label: $t('news'),
-  to: localePath('news')
-}, {
-  label: $t('blog'),
-  to: localePath('blog')
-}, {
-  label: $t('about'),
-  to: localePath('about')
-}, {
-  label: $t('contact'),
-  to: localePath('contact')
-}])
+const toItem = (name: string): NavigationMenuItem => ({ label: t(name), to: localePath(name) })
+
+const items = computed(() => ['research', 'development', 'services', 'teaching', 'team', 'news'].map(toItem))
+const mobileItems = computed(() => ['research', 'development', 'services', 'teaching', 'team', 'partners', 'news', 'blog', 'about', 'contact'].map(toItem))
 </script>
 
 <template>
-  <UHeader>
-    <template #left>
-      <NuxtLink :to="localePath('index')">
-        <AppLogo class="w-auto h-6 shrink-0" />
-      </NuxtLink>
+  <UHeader :to="localePath('index')">
+    <template #title>
+      SIMOVI
     </template>
 
     <UNavigationMenu
@@ -52,39 +23,32 @@ const items = computed(() => [{
     />
 
     <template #right>
-
       <ULocaleSelect
         :model-value="locale"
-        :locales="[locales.es, locales.en, locales.pt]"
+        :locales="[uiLocales.es, uiLocales.en, uiLocales.pt]"
+        size="sm"
+        variant="ghost"
+        class="w-32"
         @update:model-value="setLocale($event as 'es' | 'en' | 'pt')"
       />
 
       <UColorModeButton />
 
+      <UButton
+        to="https://github.com/simovilab"
+        target="_blank"
+        icon="i-simple-icons-github"
+        aria-label="GitHub"
+        color="neutral"
+        variant="ghost"
+      />
     </template>
 
     <template #body>
       <UNavigationMenu
-        :items="items"
+        :items="mobileItems"
         orientation="vertical"
         class="-mx-2.5"
-      />
-
-      <USeparator class="my-6" />
-
-      <UButton
-        label="Sign in"
-        color="neutral"
-        variant="subtle"
-        :to="localePath('login')"
-        block
-        class="mb-3"
-      />
-      <UButton
-        label="Sign up"
-        color="neutral"
-        :to="localePath('signup')"
-        block
       />
     </template>
   </UHeader>

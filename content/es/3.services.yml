@@ -1,4 +1,46 @@
 title: Servicios
-description: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam a ultricies nisl, quis iaculis nibh. Proin elementum felis eget risus convallis rhoncus. Duis finibus consectetur neque, et scelerisque quam molestie ut. Duis pellentesque lobortis urna, at mattis mi hendrerit sed. Etiam sed neque interdum, iaculis tortor eget, ultricies mi. Interdum et malesuada fames ac ante ipsum primis in faucibus. Nulla facilisi. Integer et diam ligula.
-navigation:
-  icon: i-lucide-newspaper
+description: Ofrecemos servicios de investigación y desarrollo en nuestras áreas de especialización para instituciones públicas, empresas y organizaciones.
+sections:
+  - id: services
+    title: Áreas de servicio
+    cards:
+      - title: Datos GTFS
+        description: Creación, validación, mantenimiento y publicación de datos GTFS Schedule y GTFS Realtime.
+        icon: i-lucide-file-json
+      - title: Sistemas de información al pasajero
+        description: Diseño e implementación de sistemas de información para el transporte público.
+        icon: i-lucide-monitor-smartphone
+      - title: Desarrollo de software
+        description: Desarrollo de aplicaciones y plataformas de código abierto a la medida.
+        icon: i-lucide-code
+      - title: Análisis de datos de movilidad
+        description: Analítica, visualización y modelado de datos de demanda, oferta y desempeño.
+        icon: i-lucide-chart-line
+      - title: Investigación aplicada
+        description: Estudios técnicos y proyectos de investigación en movilidad y transporte público.
+        icon: i-lucide-microscope
+      - title: Capacitación
+        description: Talleres y cursos sobre datos abiertos, estándares y tecnologías de movilidad.
+        icon: i-lucide-presentation
+  - id: process
+    title: Cómo trabajamos
+    features:
+      - title: Diagnóstico
+        description: Entendemos la necesidad y el contexto de cada proyecto.
+        icon: i-lucide-search
+      - title: Propuesta
+        description: Definimos en conjunto el alcance, los entregables y el cronograma.
+        icon: i-lucide-clipboard-list
+      - title: Ejecución
+        description: Investigamos y desarrollamos con prácticas abiertas y reproducibles.
+        icon: i-lucide-hammer
+      - title: Transferencia
+        description: Documentamos y capacitamos para asegurar la continuidad de los resultados.
+        icon: i-lucide-share-2
+cta:
+  title: ¿Tiene un proyecto en mente?
+  description: Conversemos sobre cómo podemos colaborar.
+  links:
+    - label: Contacto
+      page: contact
+      trailingIcon: i-lucide-arrow-right

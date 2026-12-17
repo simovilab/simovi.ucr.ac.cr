@@ -1,4 +1,13 @@
 title: Teaching
-description: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam a ultricies nisl, quis iaculis nibh. Proin elementum felis eget risus convallis rhoncus. Duis finibus consectetur neque, et scelerisque quam molestie ut. Duis pellentesque lobortis urna, at mattis mi hendrerit sed. Etiam sed neque interdum, iaculis tortor eget, ultricies mi. Interdum et malesuada fames ac ante ipsum primis in faucibus. Nulla facilisi. Integer et diam ligula.
-navigation:
-  icon: i-lucide-newspaper
+description: Courses taught by SIMOVI staff at the University of Costa Rica.
+sections:
+  - id: courses
+    title: Courses
+    cards:
+      - title: Introducción al Diseño de Sistemas de Ingeniería
+        description: Introduction to Engineering Systems Design. Course description to be defined.
+        icon: i-lucide-graduation-cap
+        badges: [University of Costa Rica]
+  - id: materials
+    title: Materials
+    description: Texts and downloadable materials for each course will be available soon.
