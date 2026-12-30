@@ -17,13 +17,14 @@ content/{es,en,pt}/
 ├── 6.partners.yml     # Alianzas
 ├── 7.news.yml         # Página de noticias
 ├── 7.news/*.md        # Artículos de noticias
+├── 11.press/*.md      # Cobertura en otros medios (source, url, image, date); se muestra en Noticias
 ├── 8.blog.yml         # Página del blog
 ├── 8.blog/*.md        # Entradas del blog
 ├── 9.about.md         # Acerca
 └── 10.contact.yml     # Contacto
 ```
 
-- Los esquemas están en `content.config.ts` (colecciones `pages_*`, `news_*` y `blog_*` por idioma).
+- Los esquemas están en `content.config.ts` (colecciones `pages_*`, `news_*`, `blog_*` y `press_*` por idioma).
 - Las páginas se componen de `sections` con `features`, `cards`, `members` y `links`. En los enlaces, `page` es el nombre de una ruta del sitio (p. ej. `research`) y se traduce automáticamente; `to` es una URL literal.
 - Las noticias y entradas del blog deben usar el mismo nombre de archivo en los tres idiomas, ya que este define la URL.
 - Las rutas traducidas se configuran en `nuxt.config.ts` (`i18n.pages`) y las etiquetas de navegación en `i18n/locales/*.json`.
