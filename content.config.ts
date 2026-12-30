@@ -88,6 +88,11 @@ const postSchema = z.object({
   badge: z.object({ label: z.string().nonempty() }).optional()
 })
 
+const courseSchema = z.object({
+  code: z.string().optional(),
+  instructor: z.string().optional()
+})
+
 function localized(name: string, include: string, prefix: string, schema: z.ZodObject) {
   return Object.fromEntries(locales.map(locale => [
     `${name}_${locale}`,
@@ -99,9 +104,10 @@ function localized(name: string, include: string, prefix: string, schema: z.ZodO
   ]))
 }
 
-// Each locale has its own collections: pages_{locale}, news_{locale}, blog_{locale}
+// Each locale has its own collections: pages_{locale}, courses_{locale}, news_{locale}, blog_{locale}
 export const collections = {
   ...localized('pages', '*.{md,yml}', '/', pageSchema),
+  ...localized('courses', '4.teaching/*.md', '/teaching', courseSchema),
   ...localized('news', '7.news/*.md', '/news', postSchema),
   ...localized('blog', '8.blog/*.md', '/blog', postSchema)
 }

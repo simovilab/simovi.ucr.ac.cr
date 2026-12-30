@@ -4,9 +4,15 @@ sections:
   - id: courses
     title: Cursos
     cards:
-      - title: Introducción al Diseño de Sistemas de Ingeniería
-        description: Introdução ao Projeto de Sistemas de Engenharia. Descrição do curso a definir.
+      - title: Introdução ao projeto de sistemas de engenharia
+        description: Curso introdutório de engenharia de sistemas e pensamento sistêmico, com os sistemas inteligentes de transporte público como exemplo.
         icon: i-lucide-graduation-cap
+        page: teaching-slug/idsi
+        badges: [Universidade da Costa Rica]
+      - title: Modelos probabilísticos de sinais e sistemas
+        description: Introdução à probabilidade na engenharia e à análise de sinais e sistemas aleatórios.
+        icon: i-lucide-dices
+        page: teaching-slug/ie0405
         badges: [Universidade da Costa Rica]
   - id: materials
     title: Materiais

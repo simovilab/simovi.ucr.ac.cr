@@ -4,9 +4,15 @@ sections:
   - id: courses
     title: Courses
     cards:
-      - title: Introducción al Diseño de Sistemas de Ingeniería
-        description: Introduction to Engineering Systems Design. Course description to be defined.
+      - title: Introduction to Engineering Systems Design
+        description: Introductory course on systems engineering and systems thinking, using intelligent public transport systems as an example.
         icon: i-lucide-graduation-cap
+        page: teaching-slug/idsi
+        badges: [University of Costa Rica]
+      - title: Probabilistic Models of Signals and Systems
+        description: Introduction to probability in engineering and to the analysis of random signals and systems.
+        icon: i-lucide-dices
+        page: teaching-slug/ie0405
         badges: [University of Costa Rica]
   - id: materials
     title: Materials
