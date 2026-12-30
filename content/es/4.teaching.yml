@@ -1,13 +1,51 @@
-title: Docencia
-description: Cursos impartidos por el personal de SIMOVI en la Universidad de Costa Rica.
+title: "Docencia y formación"
+description: "Cursos del personal de SIMOVI en la Universidad de Costa Rica y formas de trabajar con el laboratorio como estudiante."
 sections:
   - id: courses
     title: Cursos
     cards:
       - title: Introducción al Diseño de Sistemas de Ingeniería
-        description: Descripción del curso por definir.
+        description: "Descripción del curso por definir."
         icon: i-lucide-graduation-cap
         badges: [Universidad de Costa Rica]
+  - id: work-with-us
+    title: "Trabaje con el laboratorio"
+    description: "SIMOVI recibe estudiantes de todos los niveles. Escriba al laboratorio con su carta de interés, su área de trabajo y su disponibilidad."
+    cards:
+      - title: "Bachillerato y licenciatura"
+        description: "Trabajos finales de graduación (TFG: tesis, proyecto o práctica dirigida), proyectos de cursos y prácticas profesionales en movilidad, datos y sistemas inteligentes de transporte."
+        icon: i-lucide-book-open
+        badges: ["Grado", "TFG"]
+      - title: "Posgrado (SEP)"
+        description: "Maestrías y doctorados mediante el Sistema de Estudios de Posgrado (SEP) de la UCR: la persona interesada se admite en un programa de posgrado y propone un tema afín al laboratorio, con dirección de una persona investigadora de SIMOVI."
+        icon: i-lucide-graduation-cap
+        badges: ["SEP", "Maestría"]
+      - title: "Asistencias"
+        description: "Horas asistente y horas estudiante, según la normativa de la Vicerrectoría de Vida Estudiantil, para apoyar proyectos de investigación, desarrollo y docencia. Las convocatorias se publican en Noticias."
+        icon: i-lucide-briefcase
+        badges: ["Horas asistente", "Horas estudiante"]
+      - title: "Voluntariado"
+        description: "Participación voluntaria o por Trabajo Comunal Universitario (TCU) en proyectos, talleres y actividades de divulgación, sin necesidad de experiencia previa."
+        icon: i-lucide-heart-handshake
+        badges: ["Voluntariado", "TCU"]
+  - id: how-to-start
+    title: "Cómo empezar"
+    description: "1) Revise nuestras líneas de investigación y desarrollo. 2) Escríbanos indicando su nivel, carrera, intereses y disponibilidad. 3) Conversaremos sobre un tema o una tarea concreta. Para posgrado, consulte además los requisitos de admisión del SEP."
+    links:
+      - label: "Líneas de investigación"
+        page: research
+        variant: outline
+      - label: SEP - UCR
+        to: https://sep.ucr.ac.cr
+        target: _blank
+        variant: outline
   - id: materials
     title: Materiales
-    description: Próximamente habrá textos y materiales descargables para cada curso.
+    description: "Próximamente habrá textos y materiales descargables para cada curso."
+cta:
+  title: "¿Le interesa trabajar con nosotros?"
+  description: "Cuéntenos su interés y le indicaremos las opciones disponibles."
+  links:
+    - label: "Contactar al laboratorio"
+      page: contact
+      icon: i-lucide-mail

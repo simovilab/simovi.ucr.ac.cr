@@ -1,13 +1,51 @@
-title: Teaching
-description: Courses taught by SIMOVI staff at the University of Costa Rica.
+title: "Teaching and training"
+description: "Courses taught by SIMOVI staff at the University of Costa Rica and ways to work with the lab as a student."
 sections:
   - id: courses
     title: Courses
     cards:
       - title: Introducción al Diseño de Sistemas de Ingeniería
-        description: Introduction to Engineering Systems Design. Course description to be defined.
+        description: "Introduction to Engineering Systems Design. Course description to be defined."
         icon: i-lucide-graduation-cap
         badges: [University of Costa Rica]
+  - id: work-with-us
+    title: "Work with the lab"
+    description: "SIMOVI welcomes students at all levels. Write to the lab with a short statement of interest, your area of work and your availability."
+    cards:
+      - title: "Bachelor and licentiate"
+        description: "Final graduation projects (TFG: thesis, project or supervised practice), course projects and internships on mobility, data and intelligent transportation systems."
+        icon: i-lucide-book-open
+        badges: ["Undergraduate", "TFG"]
+      - title: "Graduate studies (SEP)"
+        description: "Master’s and doctoral studies through UCR’s Sistema de Estudios de Posgrado (SEP): applicants are admitted to a graduate program and propose a topic related to the lab, supervised by a SIMOVI researcher."
+        icon: i-lucide-graduation-cap
+        badges: ["SEP", "Master’s"]
+      - title: "Assistantships"
+        description: "Student assistant (horas asistente) and student (horas estudiante) positions, under the regulations of the Vicerrectoría de Vida Estudiantil, supporting research, development and teaching. Calls are posted in News."
+        icon: i-lucide-briefcase
+        badges: ["Horas asistente", "Horas estudiante"]
+      - title: "Volunteering"
+        description: "Voluntary participation, or through Trabajo Comunal Universitario (TCU), in projects, workshops and outreach, with no prior experience required."
+        icon: i-lucide-heart-handshake
+        badges: ["Volunteering", "TCU"]
+  - id: how-to-start
+    title: "How to get started"
+    description: "1) Review our research and development areas. 2) Write to us with your level, program, interests and availability. 3) We will discuss a specific topic or task. For graduate studies, also check the SEP admission requirements."
+    links:
+      - label: "Research areas"
+        page: research
+        variant: outline
+      - label: SEP - UCR
+        to: https://sep.ucr.ac.cr
+        target: _blank
+        variant: outline
   - id: materials
     title: Materials
-    description: Texts and downloadable materials for each course will be available soon.
+    description: "Texts and downloadable materials for each course will be available soon."
+cta:
+  title: "Interested in working with us?"
+  description: "Tell us about your interest and we will let you know the available options."
+  links:
+    - label: "Contact the lab"
+      page: contact
+      icon: i-lucide-mail
