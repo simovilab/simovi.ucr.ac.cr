@@ -23,6 +23,7 @@
     "@tiptap/core": "^3.34.0",
     "@tiptap/pm": "^3.34.0",
     "@vueuse/nuxt": "^14.1.0",
+    "animejs": "^5.1.0",
     "better-sqlite3": "^12.11.1",
     "nuxt": "^4.6.4",
     "nuxt-og-image": "^6.7.8",

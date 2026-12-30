@@ -19,6 +19,21 @@
   --color-green-950: #052E16;
 }
 
+/* Course animations (anime.js scenes) use the Nuxt UI theme tokens so they follow the site palette and dark mode */
+.anim-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.anim-svg .a-fill { fill: var(--ui-primary); }
+.anim-svg .a-tint { fill: color-mix(in oklab, var(--ui-primary) 18%, transparent); }
+.anim-svg .a-stroke { fill: none; stroke: var(--ui-primary); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.anim-svg .a-line { fill: none; stroke: var(--ui-border-accented); stroke-width: 1.5; stroke-linecap: round; }
+.anim-svg .a-node { fill: var(--ui-bg); stroke: var(--ui-primary); stroke-width: 2.5; }
+.anim-svg .a-soft { fill: var(--ui-bg-accented); }
+.anim-svg .a-muted { fill: var(--ui-text-dimmed); }
+
 .dark {
   --ui-bg: var(--ui-color-neutral-950);
   --ui-bg-muted: var(--ui-color-neutral-900);

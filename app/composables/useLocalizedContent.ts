@@ -4,7 +4,7 @@ type PostKind = 'news' | 'blog'
 
 const defaultLocale = 'es'
 
-function collectionFor<K extends 'pages' | PostKind>(kind: K, locale: string) {
+function collectionFor<K extends 'pages' | 'courses' | PostKind>(kind: K, locale: string) {
   return `${kind}_${locale}` as `${K}_es` & keyof PageCollections
 }
 
@@ -72,13 +72,35 @@ export function useLocalizedPost(kind: PostKind) {
   return { post, surround }
 }
 
-/** Resolves content links: `page` is a localized route name, `to` a literal URL. */
+/** Fetches the course matching the `slug` route param for the current locale, falling back to Spanish. */
+export function useLocalizedCourse() {
+  const route = useRoute()
+  const { locale } = useI18n()
+  const path = computed(() => `/teaching/${route.params.slug}`)
+
+  const result = useAsyncData(() => `course-${route.params.slug}-${locale.value}`, async () => {
+    const content = await queryCollection(collectionFor('courses', locale.value)).path(path.value).first()
+    if (!content && locale.value !== defaultLocale) {
+      return await queryCollection(collectionFor('courses', defaultLocale)).path(path.value).first()
+    }
+    return content
+  })
+
+  useSeo(result.data)
+
+  return result
+}
+
+/** Resolves content links: `page` is a localized route name (or `teaching-slug/<slug>` for a course), `to` a literal URL. */
 export function useContentLinks() {
   const localePath = useLocalePath()
   const { locale } = useI18n()
 
   function resolve<T extends { page?: string, to?: string }>(link: T) {
     const { page, ...rest } = link
+    if (page?.startsWith('teaching-slug/')) {
+      return { ...rest, to: localePath({ name: 'teaching-slug', params: { slug: page.split('/')[1] } }) }
+    }
     return { ...rest, to: page ? localePath(page) : rest.to }
   }
 

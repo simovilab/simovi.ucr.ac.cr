@@ -56,6 +56,7 @@ export default defineNuxtConfig({
       'development': { es: '/desarrollo', en: '/development', pt: '/desenvolvimento' },
       'services': { es: '/servicios', en: '/services', pt: '/servicos' },
       'teaching': { es: '/docencia', en: '/teaching', pt: '/ensino' },
+      'teaching-slug': { es: '/docencia/[slug]', en: '/teaching/[slug]', pt: '/ensino/[slug]' },
       'team': { es: '/equipo', en: '/team', pt: '/equipe' },
       'partners': { es: '/alianzas', en: '/partners', pt: '/parcerias' },
       'news': { es: '/noticias', en: '/news', pt: '/noticias' },
