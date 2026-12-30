@@ -25,6 +25,7 @@ content/{es,en,pt}/
 
 - Los esquemas están en `content.config.ts` (colecciones `pages_*`, `news_*` y `blog_*` por idioma).
 - Las páginas se componen de `sections` con `features`, `cards`, `members` y `links`. En los enlaces, `page` es el nombre de una ruta del sitio (p. ej. `research`) y se traduce automáticamente; `to` es una URL literal.
+- En `5.team.yml`, cada ficha muestra un avatar genérico hasta que se indique la ruta de una foto en `avatar.src`.
 - Las noticias y entradas del blog deben usar el mismo nombre de archivo en los tres idiomas, ya que este define la URL.
 - Las rutas traducidas se configuran en `nuxt.config.ts` (`i18n.pages`) y las etiquetas de navegación en `i18n/locales/*.json`.
 

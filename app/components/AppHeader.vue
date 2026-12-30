@@ -5,8 +5,6 @@ import * as uiLocales from '@nuxt/ui/locale'
 const { t, locale, setLocale } = useI18n()
 const localePath = useLocalePath()
 
-const toItem = (name: string): NavigationMenuItem => ({ label: t(name), to: localePath(name) })
-
 // ULocaleSelect derives the flag from the code's region suffix (es-CR → Costa Rica, pt-BR → Brazil).
 const selectLocales = [
   { ...uiLocales.es, code: 'es-CR' },
@@ -18,14 +16,22 @@ const selectedLocale = computed({
   set: code => code && setLocale(code.split('-')[0] as 'es' | 'en' | 'pt')
 })
 
-const items = computed(() => ['research', 'development', 'services', 'teaching', 'team', 'news'].map(toItem))
-const mobileItems = computed(() => ['research', 'development', 'services', 'teaching', 'team', 'partners', 'news', 'blog', 'about', 'contact'].map(toItem))
+const items = computed<NavigationMenuItem[]>(() => [
+  { label: t('home'), to: localePath('index'), exact: true },
+  ...['research', 'development', 'team', 'services', 'news', 'blog'].map(name => ({
+    label: t(name),
+    to: localePath(name)
+  }))
+])
 </script>
 
 <template>
-  <UHeader :to="localePath('index')">
+  <UHeader
+    title="SIMOVI"
+    :to="localePath('index')"
+  >
     <template #title>
-      SIMOVI
+      <AppLogo />
     </template>
 
     <UNavigationMenu
@@ -56,7 +62,7 @@ const mobileItems = computed(() => ['research', 'development', 'services', 'teac
 
     <template #body>
       <UNavigationMenu
-        :items="mobileItems"
+        :items="items"
         orientation="vertical"
         class="-mx-2.5"
       />

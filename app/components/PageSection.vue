@@ -52,6 +52,8 @@ const { resolve } = useContentLinks()
             :name="member.name"
             :description="member.role"
             :avatar="{ src: member.avatar?.src, alt: member.avatar?.alt || member.name, icon: 'i-lucide-user' }"
+            :ui="{ avatar: 'size-16' }"
+            orientation="vertical"
             size="xl"
           />
         </template>

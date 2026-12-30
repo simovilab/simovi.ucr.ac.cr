@@ -10,14 +10,13 @@ const column = (label: string, pages: string[]): FooterColumn => ({
 })
 
 const columns = computed(() => [
-  column('footer.lab', ['about', 'team', 'partners', 'contact']),
-  column('footer.work', ['research', 'development', 'services', 'teaching']),
-  column('footer.publications', ['news', 'blog'])
+  column('footer.lab', ['about', 'partners', 'contact']),
+  column('footer.work', ['teaching'])
 ])
 </script>
 
 <template>
-  <UFooter :ui="{ top: 'border-b border-default' }">
+  <UFooter :ui="{ top: 'border-b border-default', left: 'flex-wrap gap-2' }">
     <template #top>
       <UContainer>
         <UFooterColumns :columns="columns" />
@@ -25,8 +24,11 @@ const columns = computed(() => [
     </template>
 
     <template #left>
-      <p class="text-muted text-sm">
-        SIMOVI · {{ $t('footer.university') }} · © {{ new Date().getFullYear() }}
+      <ULink :to="localePath('index')">
+        <AppLogo />
+      </ULink>
+      <p class="text-center text-muted text-sm lg:text-start">
+        {{ $t('footer.university') }} · © {{ new Date().getFullYear() }}
       </p>
     </template>
 

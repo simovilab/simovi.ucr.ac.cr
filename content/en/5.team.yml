@@ -1,38 +1,45 @@
 title: Team
 description: The people who make SIMOVI's work possible.
 sections:
-  - id: coordination
-    title: Coordination
+  - id: professors
+    title: Professors
     members:
-      - name: First Last
-        role: Coordinator
-        description: Brief description of the professional profile and areas of interest.
-        links:
-          - label: Email
-            icon: i-lucide-mail
-            to: mailto:correo@ucr.ac.cr
-          - label: GitHub
-            icon: i-simple-icons-github
-            to: https://github.com/simovilab
-            target: _blank
-  - id: researchers
-    title: Research and development
+      - name: Fabián Abarca Calderón, M.Sc.
+        role: Coordinator | School of Electrical Engineering
+        description: Specialist in data analysis and technologies for mobility systems.
+      - name: Marvin Coto Jiménez, Ph.D.
+        role: Member | School of Electrical Engineering
+        description: Specialist in machine learning and artificial intelligence.
+      - name: Jonathan Agüero Valverde, Ph.D.
+        role: Member | School of Civil Engineering
+        description: Specialist in public transportation and spatial analysis.
+      - name: Gustavo Núñez Segura, Ph.D.
+        role: Member | School of Electrical Engineering
+        description: Specialist in telecommunications and signal processing.
+      - name: Silvia Mata Marín, Ph.D.
+        role: Member | School of Arts / School of Architecture
+        description: Specialist in service design and visual communication.
+  - id: developers
+    title: Developers
     members:
-      - name: First Last
-        role: Researcher
-        description: Brief description of the professional profile and areas of interest.
-      - name: First Last
-        role: Researcher
-        description: Brief description of the professional profile and areas of interest.
-      - name: First Last
+      - name: Jose Flores Quirós
         role: Developer
-        description: Brief description of the professional profile and areas of interest.
-  - id: students
-    title: Student assistants
+        description: Web development, machine learning, and data analysis.
+      - name: Oscar Porras Silesky
+        role: Developer
+        description: Web development and data analysis.
+      - name: Felipe Quesada Parada
+        role: Developer
+        description: Web development and data analysis.
+  - id: assistants
+    title: Assistants
     members:
-      - name: First Last
-        role: Research assistant
-        description: Brief description of the profile and their work at the laboratory.
-      - name: First Last
-        role: Development assistant
-        description: Brief description of the profile and their work at the laboratory.
+      - name: Paola Hernández Porras
+        role: Assistant
+        description: Web development and data analysis.
+  - id: invited-professors
+    title: Invited Professors
+    members:
+      - name: Fabiana Gama de Medeiros, Ph.D.
+        role: Universidade Federal da Paraíba, Brazil
+        description: Customer satisfaction analysis for public transportation.
