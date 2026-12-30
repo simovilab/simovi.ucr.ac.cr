@@ -1,38 +1,45 @@
 title: Equipe
 description: As pessoas que tornam possível o trabalho do SIMOVI.
 sections:
-  - id: coordination
-    title: Coordenação
+  - id: professors
+    title: Professores
     members:
-      - name: Nome Sobrenome
-        role: Coordenação
-        description: Breve descrição do perfil profissional e das áreas de interesse.
-        links:
-          - label: E-mail
-            icon: i-lucide-mail
-            to: mailto:correo@ucr.ac.cr
-          - label: GitHub
-            icon: i-simple-icons-github
-            to: https://github.com/simovilab
-            target: _blank
-  - id: researchers
-    title: Pesquisa e desenvolvimento
+      - name: Fabián Abarca Calderón, M.Sc.
+        role: Coordenador | Escola de Engenharia Elétrica
+        description: Especialista em análise de dados e tecnologias para sistemas de mobilidade.
+      - name: Marvin Coto Jiménez, Ph.D.
+        role: Membro | Escola de Engenharia Elétrica
+        description: Especialista em aprendizado de máquina e inteligência artificial.
+      - name: Jonathan Agüero Valverde, Ph.D.
+        role: Membro | Escola de Engenharia Civil
+        description: Especialista em transporte público e análise espacial.
+      - name: Gustavo Núñez Segura, Ph.D.
+        role: Membro | Escola de Engenharia Elétrica
+        description: Especialista em telecomunicações e processamento de sinais.
+      - name: Silvia Mata Marín, Ph.D.
+        role: Membro | Escola de Artes / Escola de Arquitetura
+        description: Especialista em design de serviços e comunicação visual.
+  - id: developers
+    title: Desenvolvedores
     members:
-      - name: Nome Sobrenome
-        role: Pesquisador
-        description: Breve descrição do perfil profissional e das áreas de interesse.
-      - name: Nome Sobrenome
-        role: Pesquisadora
-        description: Breve descrição do perfil profissional e das áreas de interesse.
-      - name: Nome Sobrenome
+      - name: Jose Flores Quirós
         role: Desenvolvedor
-        description: Breve descrição do perfil profissional e das áreas de interesse.
-  - id: students
-    title: Estudantes assistentes
+        description: Desenvolvimento web, aprendizado de máquina e análise de dados.
+      - name: Oscar Porras Silesky
+        role: Desenvolvedor
+        description: Desenvolvimento web e análise de dados.
+      - name: Felipe Quesada Parada
+        role: Desenvolvedor
+        description: Desenvolvimento web e análise de dados.
+  - id: assistants
+    title: Assistentes
     members:
-      - name: Nome Sobrenome
-        role: Assistente de pesquisa
-        description: Breve descrição do perfil e do seu trabalho no laboratório.
-      - name: Nome Sobrenome
-        role: Assistente de desenvolvimento
-        description: Breve descrição do perfil e do seu trabalho no laboratório.
+      - name: Paola Hernández Porras
+        role: Assistente
+        description: Desenvolvimento web e análise de dados.
+  - id: invited-professors
+    title: Professores convidados
+    members:
+      - name: Fabiana Gama de Medeiros, Ph.D.
+        role: Universidade Federal da Paraíba, Brasil
+        description: Análise da satisfação dos usuários do transporte público.
