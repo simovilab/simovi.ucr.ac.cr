@@ -4,7 +4,7 @@ type PostKind = 'news' | 'blog'
 
 const defaultLocale = 'es'
 
-function collectionFor<K extends 'pages' | PostKind>(kind: K, locale: string) {
+function collectionFor<K extends 'pages' | PostKind | 'press'>(kind: K, locale: string) {
   return `${kind}_${locale}` as `${K}_es` & keyof PageCollections
 }
 
@@ -45,6 +45,15 @@ export function useLocalizedPosts(kind: PostKind, limit?: number) {
     const query = queryCollection(collectionFor(kind, locale.value)).order('date', 'DESC')
     return limit ? query.limit(limit).all() : query.all()
   })
+}
+
+/** Lists external press coverage for the current locale, newest first. */
+export function useLocalizedPress() {
+  const { locale } = useI18n()
+
+  return useAsyncData(() => `press-list-${locale.value}`, () =>
+    queryCollection(collectionFor('press', locale.value)).order('date', 'DESC').all()
+  )
 }
 
 /** Fetches the news article or blog post matching the `slug` route param, plus its neighbours. */
