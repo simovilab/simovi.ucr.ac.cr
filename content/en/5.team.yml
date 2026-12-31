@@ -10,7 +10,7 @@ sections:
         links:
           - label: Email
             icon: i-lucide-mail
-            to: mailto:correo@ucr.ac.cr
+            to: mailto:simovi@ucr.ac.cr
           - label: GitHub
             icon: i-simple-icons-github
             to: https://github.com/simovilab

@@ -5,9 +5,9 @@ sections:
     title: Canais de contato
     cards:
       - title: E-mail
-        description: correo@ucr.ac.cr
+        description: simovi@ucr.ac.cr
         icon: i-lucide-mail
-        to: mailto:correo@ucr.ac.cr
+        to: mailto:simovi@ucr.ac.cr
       - title: Localização
         description: Universidade da Costa Rica, Cidade Universitária Rodrigo Facio, San Pedro de Montes de Oca, San José, Costa Rica.
         icon: i-lucide-map-pin
